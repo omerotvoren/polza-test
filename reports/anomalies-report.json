@@ -1,0 +1,398 @@
+{
+  "generatedAt": "2026-07-29T17:52:55.467Z",
+  "summary": {
+    "file_is_not_reviews": 1,
+    "rating": 4,
+    "reviews_without_rating": 16,
+    "already_in_dump": 6,
+    "city": 3,
+    "phone": 2,
+    "shifted_columns": 1,
+    "site": 3,
+    "reviews_count": 3,
+    "mojibake": 4,
+    "duplicate_row": 4,
+    "empty_row": 1,
+    "duplicate_natural_key_existing": 6
+  },
+  "anomalies": [
+    {
+      "rowNumber": 1,
+      "companyId": null,
+      "severity": "warning",
+      "kind": "file_is_not_reviews",
+      "detail": "review.csv has the same columns as the companies dump (id, name, category, city, address, rating, reviews_count, site, phone). There is no review id, company id, review text or review date, so this is a second COMPANY export, not reviews. It is therefore upserted into companies, not into a reviews table."
+    },
+    {
+      "rowNumber": 9,
+      "companyId": "c_001083",
+      "severity": "rejected",
+      "kind": "rating",
+      "detail": "rating placeholder \"N/A\" -> stored as NULL"
+    },
+    {
+      "rowNumber": 9,
+      "companyId": "c_001083",
+      "severity": "warning",
+      "kind": "reviews_without_rating",
+      "detail": "reviews_count=58 but rating is empty"
+    },
+    {
+      "rowNumber": 12,
+      "companyId": "c_000263",
+      "severity": "warning",
+      "kind": "already_in_dump",
+      "detail": "id already present in page_*.json; upsert keeps a single row"
+    },
+    {
+      "rowNumber": 14,
+      "companyId": "c_001010",
+      "severity": "repaired",
+      "kind": "rating",
+      "detail": "rating \"4,5\" -> 4.5"
+    },
+    {
+      "rowNumber": 22,
+      "companyId": "c_001182",
+      "severity": "repaired",
+      "kind": "city",
+      "detail": "city \"Санкат-Петербург\" -> \"Санкт-Петербург\""
+    },
+    {
+      "rowNumber": 28,
+      "companyId": "c_001004",
+      "severity": "rejected",
+      "kind": "phone",
+      "detail": "phone contains letters \"8 (925) abc-12-34\" -> stored as NULL"
+    },
+    {
+      "rowNumber": 37,
+      "companyId": "c_001015",
+      "severity": "repaired",
+      "kind": "shifted_columns",
+      "detail": "category=\"Пермь\" is a city and city=\"ул. Советская, д. 89, офис 43\" is an address; fields shifted left by one, category set to NULL"
+    },
+    {
+      "rowNumber": 44,
+      "companyId": "c_001190",
+      "severity": "warning",
+      "kind": "reviews_without_rating",
+      "detail": "reviews_count=1 but rating is empty"
+    },
+    {
+      "rowNumber": 47,
+      "companyId": "c_000851",
+      "severity": "warning",
+      "kind": "already_in_dump",
+      "detail": "id already present in page_*.json; upsert keeps a single row"
+    },
+    {
+      "rowNumber": 49,
+      "companyId": "c_001098",
+      "severity": "warning",
+      "kind": "reviews_without_rating",
+      "detail": "reviews_count=5 but rating is empty"
+    },
+    {
+      "rowNumber": 50,
+      "companyId": "c_001132",
+      "severity": "rejected",
+      "kind": "site",
+      "detail": "site not parseable \"https://\" -> stored as NULL"
+    },
+    {
+      "rowNumber": 61,
+      "companyId": "c_001116",
+      "severity": "rejected",
+      "kind": "reviews_count",
+      "detail": "reviews_count negative \"-10\" -> stored as 0"
+    },
+    {
+      "rowNumber": 73,
+      "companyId": "c_000098",
+      "severity": "warning",
+      "kind": "already_in_dump",
+      "detail": "id already present in page_*.json; upsert keeps a single row"
+    },
+    {
+      "rowNumber": 81,
+      "companyId": "c_001180",
+      "severity": "warning",
+      "kind": "reviews_without_rating",
+      "detail": "reviews_count=1 but rating is empty"
+    },
+    {
+      "rowNumber": 86,
+      "companyId": "c_001045",
+      "severity": "warning",
+      "kind": "reviews_without_rating",
+      "detail": "reviews_count=5 but rating is empty"
+    },
+    {
+      "rowNumber": 93,
+      "companyId": "c_000769",
+      "severity": "warning",
+      "kind": "already_in_dump",
+      "detail": "id already present in page_*.json; upsert keeps a single row"
+    },
+    {
+      "rowNumber": 96,
+      "companyId": "c_001122",
+      "severity": "rejected",
+      "kind": "rating",
+      "detail": "rating out of range \"-3\" -> stored as NULL"
+    },
+    {
+      "rowNumber": 96,
+      "companyId": "c_001122",
+      "severity": "warning",
+      "kind": "reviews_without_rating",
+      "detail": "reviews_count=39 but rating is empty"
+    },
+    {
+      "rowNumber": 98,
+      "companyId": "c_001079",
+      "severity": "rejected",
+      "kind": "reviews_count",
+      "detail": "reviews_count not an integer \"45.5\" -> stored as 0"
+    },
+    {
+      "rowNumber": 105,
+      "companyId": "c_001032",
+      "severity": "warning",
+      "kind": "reviews_without_rating",
+      "detail": "reviews_count=4 but rating is empty"
+    },
+    {
+      "rowNumber": 109,
+      "companyId": "c_000425",
+      "severity": "warning",
+      "kind": "already_in_dump",
+      "detail": "id already present in page_*.json; upsert keeps a single row"
+    },
+    {
+      "rowNumber": 113,
+      "companyId": "c_001008",
+      "severity": "repaired",
+      "kind": "mojibake",
+      "detail": "name: \"РћРћРћ В«Р—Р°СЂСЏ РўРµС…В»\" -> \"ООО «Заря Тех»\" (UTF-8 read as CP1251)"
+    },
+    {
+      "rowNumber": 113,
+      "companyId": "c_001008",
+      "severity": "repaired",
+      "kind": "mojibake",
+      "detail": "city: \"РњРѕСЃРєРІР°\" -> \"Москва\" (UTF-8 read as CP1251)"
+    },
+    {
+      "rowNumber": 114,
+      "companyId": "c_001104",
+      "severity": "warning",
+      "kind": "reviews_without_rating",
+      "detail": "reviews_count=4 but rating is empty"
+    },
+    {
+      "rowNumber": 116,
+      "companyId": "c_001112",
+      "severity": "warning",
+      "kind": "reviews_without_rating",
+      "detail": "reviews_count=2 but rating is empty"
+    },
+    {
+      "rowNumber": 122,
+      "companyId": "c_001158",
+      "severity": "warning",
+      "kind": "reviews_without_rating",
+      "detail": "reviews_count=2 but rating is empty"
+    },
+    {
+      "rowNumber": 127,
+      "companyId": "c_001108",
+      "severity": "repaired",
+      "kind": "city",
+      "detail": "city \"Moscow\" -> \"Москва\""
+    },
+    {
+      "rowNumber": 130,
+      "companyId": "c_001064",
+      "severity": "rejected",
+      "kind": "site",
+      "detail": "site is free text \"нет сайта\" -> stored as NULL"
+    },
+    {
+      "rowNumber": 141,
+      "companyId": "c_001020",
+      "severity": "repaired",
+      "kind": "site",
+      "detail": "site scheme repaired \"htp://sintez-service-453.ru\" -> \"http://sintez-service-453.ru\""
+    },
+    {
+      "rowNumber": 150,
+      "companyId": "c_001157",
+      "severity": "warning",
+      "kind": "reviews_without_rating",
+      "detail": "reviews_count=1 but rating is empty"
+    },
+    {
+      "rowNumber": 151,
+      "companyId": "c_001082",
+      "severity": "warning",
+      "kind": "reviews_without_rating",
+      "detail": "reviews_count=3 but rating is empty"
+    },
+    {
+      "rowNumber": 155,
+      "companyId": "c_001128",
+      "severity": "repaired",
+      "kind": "mojibake",
+      "detail": "name: \"РћРћРћ В«РўРµРјРї РњРµРґРёР°В»\" -> \"ООО «Темп Медиа»\" (UTF-8 read as CP1251)"
+    },
+    {
+      "rowNumber": 155,
+      "companyId": "c_001128",
+      "severity": "repaired",
+      "kind": "mojibake",
+      "detail": "city: \"РЎР°РЅРєС‚-РџРµС‚РµСЂР±СѓСЂРі\" -> \"Санкт-Петербург\" (UTF-8 read as CP1251)"
+    },
+    {
+      "rowNumber": 166,
+      "companyId": "c_001047",
+      "severity": "repaired",
+      "kind": "city",
+      "detail": "city \"москва\" -> \"Москва\""
+    },
+    {
+      "rowNumber": 171,
+      "companyId": "c_001019",
+      "severity": "warning",
+      "kind": "reviews_without_rating",
+      "detail": "reviews_count=4 but rating is empty"
+    },
+    {
+      "rowNumber": 174,
+      "companyId": "c_001150",
+      "severity": "warning",
+      "kind": "reviews_without_rating",
+      "detail": "reviews_count=1 but rating is empty"
+    },
+    {
+      "rowNumber": 186,
+      "companyId": "c_001011",
+      "severity": "warning",
+      "kind": "reviews_without_rating",
+      "detail": "reviews_count=3 but rating is empty"
+    },
+    {
+      "rowNumber": 190,
+      "companyId": "c_000246",
+      "severity": "warning",
+      "kind": "already_in_dump",
+      "detail": "id already present in page_*.json; upsert keeps a single row"
+    },
+    {
+      "rowNumber": 197,
+      "companyId": "c_001186",
+      "severity": "rejected",
+      "kind": "rating",
+      "detail": "rating out of range \"7.2\" -> stored as NULL"
+    },
+    {
+      "rowNumber": 197,
+      "companyId": "c_001186",
+      "severity": "warning",
+      "kind": "reviews_without_rating",
+      "detail": "reviews_count=234 but rating is empty"
+    },
+    {
+      "rowNumber": 199,
+      "companyId": "c_001091",
+      "severity": "rejected",
+      "kind": "phone",
+      "detail": "phone not an 11-digit RU number \"+7\" -> stored as NULL"
+    },
+    {
+      "rowNumber": 200,
+      "companyId": "c_001187",
+      "severity": "rejected",
+      "kind": "reviews_count",
+      "detail": "reviews_count not numeric \"много\" -> stored as 0"
+    },
+    {
+      "rowNumber": 204,
+      "companyId": "c_001049",
+      "severity": "rejected",
+      "kind": "duplicate_row",
+      "detail": "byte-identical to row 42"
+    },
+    {
+      "rowNumber": 205,
+      "companyId": "c_001050",
+      "severity": "rejected",
+      "kind": "duplicate_row",
+      "detail": "byte-identical to row 117"
+    },
+    {
+      "rowNumber": 206,
+      "companyId": "c_001075",
+      "severity": "rejected",
+      "kind": "duplicate_row",
+      "detail": "byte-identical to row 7"
+    },
+    {
+      "rowNumber": 207,
+      "companyId": null,
+      "severity": "rejected",
+      "kind": "empty_row",
+      "detail": "all fields blank"
+    },
+    {
+      "rowNumber": 208,
+      "companyId": null,
+      "severity": "rejected",
+      "kind": "duplicate_row",
+      "detail": "byte-identical to row 207"
+    },
+    {
+      "rowNumber": 25,
+      "companyId": "c_900008",
+      "severity": "rejected",
+      "kind": "duplicate_natural_key_existing",
+      "detail": "same name+city+phone as company c_000229 already loaded from the JSON dump (different id \"c_900008\"); skipped to keep the natural key unique"
+    },
+    {
+      "rowNumber": 75,
+      "companyId": "c_900009",
+      "severity": "rejected",
+      "kind": "duplicate_natural_key_existing",
+      "detail": "same name+city+phone as company c_000656 already loaded from the JSON dump (different id \"c_900009\"); skipped to keep the natural key unique"
+    },
+    {
+      "rowNumber": 115,
+      "companyId": "c_900010",
+      "severity": "rejected",
+      "kind": "duplicate_natural_key_existing",
+      "detail": "same name+city+phone as company c_000571 already loaded from the JSON dump (different id \"c_900010\"); skipped to keep the natural key unique"
+    },
+    {
+      "rowNumber": 126,
+      "companyId": "c_900011",
+      "severity": "rejected",
+      "kind": "duplicate_natural_key_existing",
+      "detail": "same name+city+phone as company c_000957 already loaded from the JSON dump (different id \"c_900011\"); skipped to keep the natural key unique"
+    },
+    {
+      "rowNumber": 139,
+      "companyId": "c_900007",
+      "severity": "rejected",
+      "kind": "duplicate_natural_key_existing",
+      "detail": "same name+city+phone as company c_000642 already loaded from the JSON dump (different id \"c_900007\"); skipped to keep the natural key unique"
+    },
+    {
+      "rowNumber": 177,
+      "companyId": "c_900006",
+      "severity": "rejected",
+      "kind": "duplicate_natural_key_existing",
+      "detail": "same name+city+phone as company c_000738 already loaded from the JSON dump (different id \"c_900006\"); skipped to keep the natural key unique"
+    }
+  ]
+}

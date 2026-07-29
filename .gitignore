@@ -1,0 +1,9 @@
+# Environment variables
+.env*.local
+
+# Dependencies and build output
+node_modules
+.next/
+
+# OS
+.DS_Store

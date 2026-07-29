@@ -1,0 +1,32 @@
+{
+  "name": "polza-test",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "db:up": "docker compose up -d --wait",
+    "db:down": "docker compose down",
+    "db:schema": "tsx scripts/apply_schema.ts",
+    "db:queries": "tsx scripts/run_queries.ts",
+    "load:companies": "tsx scripts/load_companies.ts",
+    "load:reviews": "tsx scripts/load_reviews.ts",
+    "load:all": "npm run load:companies && npm run load:reviews"
+  },
+  "dependencies": {
+    "next": "^15.1.0",
+    "pg": "^8.13.1",
+    "react": "^19",
+    "react-dom": "^19"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/pg": "^8.11.10",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}
